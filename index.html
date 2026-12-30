@@ -269,7 +269,10 @@ document.getElementById('prev').onclick=()=>step(-1);
 document.getElementById('next').onclick=()=>step(1);
 for(const x of ['wheel','touchmove'])feed.addEventListener(x,()=>playing&&setPlay(false),{passive:true});
 play.onclick=()=>{if(!playing&&cur===S.length-1&&t>=endOf[cur]){setPlay(true);go(0,false);return}setPlay(!playing)};
-feed.addEventListener('pointerdown',()=>held=true);
+/* a short tap shows the finished scene at once; a long press only pauses */
+let pressed=0;
+feed.addEventListener('pointerdown',()=>{held=true;pressed=performance.now()});
+feed.addEventListener('click',()=>{if(t<endOf[cur]&&performance.now()-pressed<400){t=endOf[cur];draw(cur,t);ui()}});
 for(const x of ['pointerup','pointercancel'])addEventListener(x,()=>held=false);
 addEventListener('keydown',e=>{const k=e.key;if(['ArrowDown','ArrowRight','PageDown'].includes(k)){e.preventDefault();step(1)}else if(['ArrowUp','ArrowLeft','PageUp'].includes(k)){e.preventDefault();step(-1)}else if(k===' '&&e.target.tagName!=='BUTTON'){e.preventDefault();play.click()}});
 const jump=()=>{const c=CH.find(c=>'#'+c.id===location.hash);if(c)go(c.from,false)};
