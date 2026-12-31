@@ -110,6 +110,7 @@ nav s i{display:block;height:100%;background:currentColor;transform-origin:left;
 #ctl{bottom:0;display:flex;justify-content:flex-end;align-items:center;gap:.6rem;padding:0 1.6rem 1rem;pointer-events:none}
 #ctl button{pointer-events:auto;width:max(44px,4.4rem);height:max(44px,4.4rem);display:grid;place-items:center}
 #ctl svg{width:2.4rem;height:2.4rem;fill:currentColor}
+#lang span{font-size:max(12px,1.6rem);line-height:1;letter-spacing:.04em;border:.2rem solid currentColor;border-radius:.8rem;padding:.55rem .75rem .35rem}
 #ctl p{margin-right:auto;font-size:2.1rem;padding-left:.8rem}
 #mark{display:none;bottom:3rem;text-align:center;font-size:2.6rem}
 .rec nav,.rec #ctl{display:none}.rec .f{padding-top:4.6rem;padding-bottom:6.6rem}.rec #mark{display:block}
@@ -122,6 +123,7 @@ nav s i{display:block;height:100%;background:currentColor;transform-origin:left;
 <div id="mark" aria-hidden="true">SWISSCUBING</div>
 <div id="ctl">
 <p>SWISSCUBING</p>
+<button id="lang" lang="de" aria-label="Auf Deutsch wechseln"><span>DE</span></button>
 <button id="prev" aria-label="Previous"><svg viewBox="0 0 24 24"><path d="M12 6l9 10-2.5 2.3L12 11l-6.500 7.300L3 16z"/></svg></button>
 <button id="play" aria-label="Pause"><svg viewBox="0 0 24 24"><path d="M5 3h5v18H5zM14 3h5v18h-5z"/></svg></button>
 <button id="next" aria-label="Next"><svg viewBox="0 0 24 24"><path d="M12 18L3 8l2.500-2.300L12 13l6.500-7.300L21 8z"/></svg></button>
@@ -211,6 +213,144 @@ const DEL=new Set('OLEG GRITSENKO|ADRIEN GUNTHER|LAURA HOLZHAUER|DANIEL HOUGHTON
 add('black',8000,'Thank you',head('41 COMPS, 40 PEOPLE, ONE COMMUNITY','THANK YOU')+`<div class="names">${'NEA AESCHBACHER|THIBAULT ALBERTONI|ELIE BEN SAÏD|LUKAS BERRUTI|JOËL BEVACQUA|DANIEL BREM|NILS BÜHLER|META DJOJOSUBROTO|CHRISTOPHER LIAM FÄSSLER|DANIEL GRABSKI|OLEG GRITSENKO|CHRISTOPHE GROSJEAN|MIRKO GUGLIELMIN|ADRIEN GUNTHER|ANDREAS HETZ|LAURA HOLZHAUER|DANIEL HOUGHTON|JACK LACHAT|SANDRO MATTENBERGER|NILS MICHEL|THOMAS MICHEL|HANNAH MINAS|IOANNIS PAPADOPOULOS|MATTIA PASQUINI|TRISTAN PATRICK|TOBIAS PETER|THOMAS PIERROZ|MATTEO PROVASI|EDEN ROBINSON-RECHAVI|FELICE ROSSETTI|FORTUNATO ROSSETTI|FABIAN SETTELEN|CYRILL SPEISER|THOMAS STADLER|FABIAN TOMASOVIĆ|CALEB TORRES|VIVIEN ULBRICH|SILVAN VENZIN|SELMA WIRAHPATI|JINGQI ZHANG'.split('|').map((x,i)=>`<span ${a('up',500+i*70,450)}>${DEL.has(x)?`<u>${x}</u>`:x}</span>`).join('')}</div><p class="fine" style="color:var(--pink);font-size:1.7rem" ${a('up',3500)}>PINK = DELEGATE</p>`);
 add('red',7000,'See you in 2027',`${cube(LOGO,700,'style="width:12rem;height:12rem;padding:.7rem;gap:.5rem;border-radius:1.4rem;align-self:flex-start"')}<div><h2 class="h" style="font-size:8.8rem" ${a('up',300,700)}>SEE YOU<br>IN 2027</h2></div>`+cards([['9','COMPS ALREADY ANNOUNCED'],['200TH','SWISS COMP, FIRST WEEKEND OF JANUARY','k0']],1500)+`<p class="fine" ${a('up',2600)}>THIS INFORMATION IS BASED ON COMPETITION RESULTS OWNED AND MAINTAINED BY THE WORLD CUBE ASSOCIATION, PUBLISHED AT WORLDCUBEASSOCIATION.ORG/RESULTS AS OF DECEMBER 30, 2026.</p>`);
 
+/* ---------- german: every text of the story, by its english wording; what is missing here (names, comps) stays as it is ---------- */
+const DE={"41 COMPS IN ONE YEAR":"41 COMPS IN EINEM JAHR",
+"THIS YEAR, SWISS COMPS SAW":"DIESES JAHR AN SCHWEIZER COMPS",
+"OFFICIAL SOLVES":"OFFIZIELLE SOLVES",
+"+24% VS 2025":"+24% GEGENÜBER 2025",
+"THAT IS":"DAS SIND",
+"786 HOURS":"786 STUNDEN",
+"OF SOLVING. ALMOST 33 DAYS.":"CUBEN. FAST 33 TAGE.",
+"WITHOUT FEWEST MOVES AND MULTI-BLIND":"OHNE FEWEST MOVES UND MULTI-BLIND",
+"CUBERS FROM":"CUBER AUS",
+"61 COUNTRIES":"61 LÄNDERN",
+"MORE THAN HALF CAME FROM ABROAD":"ÜBER DIE HÄLFTE KAM AUS DEM AUSLAND",
+"52% GUESTS":"52% GÄSTE",
+"ITALY":"ITALIEN",
+"FRANCE":"FRANKREICH",
+"GERMANY":"DEUTSCHLAND",
+"INDIA":"INDIEN",
+"ITALIANS ALONE DID 9'798 SOLVES HERE":"ALLEIN ITALIEN MACHTE HIER 9'798 SOLVES",
+"MORE COMPS THAN EVER":"MEHR COMPS ALS JE ZUVOR",
+"10 TIMES AS MANY AS IN 2020":"10-MAL SO VIELE WIE 2020",
+"16 OF 26 CANTONS HAD A COMP":"16 VON 26 KANTONEN HATTEN EINE COMP",
+"TICINO LEADS":"TESSIN FÜHRT",
+"TICINO":"TESSIN",
+"VAUD":"WAADT",
+"LUZERN AND BASEL-LANDSCHAFT":"LUZERN UND BASEL-LANDSCHAFT",
+"MOST COMPETITORS":"MEISTE TEILNEHMENDE",
+"BIGGEST COMPS":"GRÖSSTE COMPS",
+"CUBERS":"CUBER",
+"CUBERS PER EVENT":"CUBER PRO EVENT",
+"WHAT WE SOLVE":"WAS WIR LÖSEN",
+"ATTEMPTS THAT END IN A DNF":"VERSUCHE, DIE MIT DNF ENDEN",
+"DNF DANGER":"DNF-GEFAHR",
+"5BLD FAILS 7 TIMES OUT OF 10":"5BLD GEHT 7 VON 10 MAL SCHIEF",
+"SHORTEST SOLVE":"KÜRZESTER SOLVE",
+"LONGEST SOLVE":"LÄNGSTER SOLVE",
+"5X5 BLINDFOLDED":"5X5 BLIND",
+"NR AND ER, ALL NATIONS":"NR UND ER, ALLE NATIONEN",
+"MOST RECORDS":"MEISTE REKORDE",
+"RECORDS":"REKORDE",
+"NEWCOMERS":"NEWCOMER",
+"SWISS CUBERS HAD THEIR FIRST COMP":"SCHWEIZER CUBER HATTEN IHRE ERSTE COMP",
+"OF THEM ALREADY":"VON IHNEN KAMEN",
+"CAME BACK FOR MORE":"SCHON WIEDER",
+"FEMALE NEWCOMERS: NEW HIGH":"NEUE CUBERINNEN: HÖCHSTWERT",
+"OF ALL ACTIVE SWISS CUBERS":"ALLER AKTIVEN SCHWEIZER CUBER",
+"SWISS CUBERS BY YEAR OF FIRST COMP":"SCHWEIZER CUBER NACH JAHR DER ERSTEN COMP",
+"NEW FACES":"NEUE GESICHTER",
+"ONLY 2 SHORT OF THE RECORD YEAR":"NUR 2 WENIGER ALS IM REKORDJAHR",
+"NEWCOMERS, 3X3 AVERAGE":"NEWCOMER, 3X3 AVERAGE",
+"FASTEST START":"SCHNELLSTER START",
+"MOST COMPS IN THE FIRST YEAR":"MEISTE COMPS IM ERSTEN JAHR",
+"HOOKED":"VOLL DABEI",
+"FIRST 3X3 AVERAGE TO BEST OF 2026":"VOM ERSTEN 3X3 AVERAGE ZUM BESTEN 2026",
+"BIGGEST JUMP":"GRÖSSTER SPRUNG",
+"STARTED AT 1:01.77":"ANGEFANGEN BEI 1:01.77",
+"27 NEWCOMERS AVERAGE SUB-20":"27 NEWCOMER MIT SUB-20 AVERAGE",
+"HOW FAST IS A FIRST 3X3 AVERAGE?":"WIE SCHNELL IST DER ERSTE 3X3 AVERAGE?",
+"SECONDS. 11% START SUB-20.":"SEKUNDEN. 11% STARTEN SUB-20.",
+"ALL-ROUNDER OF THE YEAR":"ALLROUNDER DES JAHRES",
+"OF 17 EVENTS IN THE DEBUT YEAR":"VON 17 EVENTS IM ERSTEN JAHR",
+"TOP CUBERS":"TOP-CUBER",
+"SWISS RECORDS, 2 OF THEM EUROPEAN":"SCHWEIZER REKORDE, DAVON 2 EUROPAREKORDE",
+"NATIONAL RECORD":"SCHWEIZER REKORD",
+"THIS TIMER RUNS IN REAL TIME":"DER TIMER LÄUFT IN ECHTZEIT",
+"3X3 AVERAGE. BEST SINGLE OF 2026: 4.72":"3X3 AVERAGE. BESTER SINGLE 2026: 4.72",
+"3X3 AVERAGE, BEST OF 2026":"3X3 AVERAGE, BESTE 2026",
+"CLOSEST FINAL":"KNAPPSTER FINAL",
+"SECONDS BETWEEN":"SEKUNDEN ZWISCHEN",
+"GOLD AND SILVER":"GOLD UND SILBER",
+"MOST PODIUMS":"MEISTE PODESTPLÄTZE",
+"SILVER":"SILBER",
+"4TH PLACES IN FINALS, ALL EVENTS":"4. PLÄTZE IN FINALS, ALLE EVENTS",
+"SO CLOSE":"KNAPP DANEBEN",
+"4TH PLACES":"4. PLÄTZE",
+"ALL EVENTS, WORLDWIDE":"ALLE EVENTS, WELTWEIT",
+"MOST SOLVES":"MEISTE SOLVES",
+"8.4 A DAY":"8.4 PRO TAG",
+"COMPETITIONS WORLDWIDE":"COMPS WELTWEIT",
+"MOST COMPS":"MEISTE COMPS",
+"MOST KILOMETRES FROM COMP TO COMP":"MEISTE KILOMETER VON COMP ZU COMP",
+"FREQUENT FLYER":"VIELFLIEGER",
+"KILOMETRES":"KILOMETER",
+"MORE THAN ONCE AROUND THE WORLD":"MEHR ALS EINMAL UM DIE WELT",
+"STRAIGHT LINES FROM ONE COMP TO THE NEXT":"LUFTLINIE VON EINER COMP ZUR NÄCHSTEN",
+"NATIONAL AND EUROPEAN RECORDS":"SCHWEIZER REKORDE UND EUROPAREKORDE",
+"RECORD BREAKERS":"REKORDBRECHER",
+"INCL. 2 ER":"INKL. 2 ER",
+"EUROPEAN RECORD":"EUROPAREKORD",
+"#2 IN THE WORLD, ALL TIME":"#2 DER WELT, ALLER ZEITEN",
+"SWISS CUBERS IN THE ALL-TIME RANKINGS":"SCHWEIZER CUBER IN DER EWIGEN RANGLISTE",
+"WORLD TOP 10":"TOP 10 DER WELT",
+"BEST SWISS CUBER IN EACH FINAL AT NATIONALS":"BESTE SCHWEIZER CUBER PRO FINAL AN DEN NATIONALS",
+"SWISS CHAMPIONS":"SCHWEIZER MEISTER",
+"SINGLES AND AVERAGES":"SINGLES UND AVERAGES",
+"MOST PRS BROKEN":"MEISTE NEUE PRS",
+"ALL SWISS CUBERS TOGETHER: 3'639":"ALLE SCHWEIZER ZUSAMMEN: 3'639",
+"MOST CONSISTENT SWISS 3X3 AVERAGE":"KONSTANTESTER SCHWEIZER 3X3 AVERAGE",
+"HUMAN METRONOME":"WIE EIN METRONOM",
+"SECONDS FROM BEST TO WORST SOLVE":"SEKUNDEN VOM BESTEN ZUM LANGSAMSTEN SOLVE",
+"AVERAGE AT BÜNDNER OPEN":"AVERAGE AM BÜNDNER OPEN",
+"COMPETED IN EVERY EVENT IN 2026":"2026 IN JEDEM EVENT GESTARTET",
+"THE 17 CLUB":"DER 17ER-CLUB",
+"LONGEST BREAK BEFORE A COMP IN 2026":"LÄNGSTE PAUSE VOR EINER COMP 2026",
+"WELCOME BACK":"WILLKOMMEN ZURÜCK",
+"DAYS WITHOUT A COMP":"TAGE OHNE COMP",
+"76 SWISS CUBERS":"76 SCHWEIZER CUBER",
+"COMPETED ABROAD, IN":"IM AUSLAND, IN",
+"COUNTRIES":"LÄNDERN",
+"COMPS ABROAD":"COMPS IM AUSLAND",
+"SWISS AT THE EUROS":"SCHWEIZER AN DER EM",
+"THE TEAM":"DAS TEAM",
+"DELEGATES AND ORGANISERS RAN 41 COMPS":"DELEGATES UND ORGAS MACHTEN 41 COMPS MÖGLICH",
+"COMPS IN SWITZERLAND":"COMPS IN DER SCHWEIZ",
+"TOP DELEGATES":"TOP-DELEGATES",
+"DIFFERENT CUBERS, AS DELEGATE":"VERSCHIEDENE CUBER, ALS DELEGATE",
+"MOST CUBERS MET":"MEISTE CUBER GETROFFEN",
+"82% OF EVERYONE":"82% VON ALLEN",
+"TOP ORGANISERS":"TOP-ORGAS",
+"PEOPLE ORGANISING IN SWITZERLAND":"LEUTE, DIE IN DER SCHWEIZ ORGANISIEREN",
+"TWICE AS MANY":"DOPPELT SO VIELE",
+"13 ORGANISED HERE FOR THE FIRST TIME":"13 ORGANISIERTEN HIER ZUM ERSTEN MAL",
+"14 CANTONS, 53 COMP DAYS":"14 KANTONE, 53 COMP-TAGE",
+"655 DIFFERENT CUBERS":"655 VERSCHIEDENE CUBER",
+"1 CANTON, 18 COMP DAYS":"1 KANTON, 18 COMP-TAGE",
+"245 DIFFERENT CUBERS":"245 VERSCHIEDENE CUBER",
+"41 COMPS, 40 PEOPLE, ONE COMMUNITY":"41 COMPS, 40 LEUTE, EINE COMMUNITY",
+"THANK YOU":"DANKE",
+"SEE YOU":"BIS BALD",
+"IN 2027":"IM 2027",
+"COMPS ALREADY ANNOUNCED":"COMPS SCHON ANGEKÜNDIGT",
+"200TH":"200.",
+"SWISS COMP, FIRST WEEKEND OF JANUARY":"SCHWEIZER COMP, ANFANG JANUAR",
+"Overall":"Gesamt",
+"Newcomers":"Newcomer",
+"Top cubers":"Top-Cuber",
+"The team":"Das Team",
+"PINK = DELEGATE":"ROSA = DELEGATE"};
+
 /* ---------- render ---------- */
 const feed=document.getElementById('feed'),nav=document.querySelector('nav');
 feed.innerHTML=S.map(s=>`<section class="s ${s.bg}" aria-label="${s.label}">${s.raw||deco+`<div class="f">${s.html}</div>`}</section>`).join('');
@@ -244,13 +384,26 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const endOf=parts.map(p=>Math.max(0,...p.el.map(o=>o.d+(o.k==='stk'?400:o.l))));
 
 /* how long a scene stays: until everything has appeared, plus time to read it (the recorder keeps the shorter s.ms) */
-const stay=secs.map((s,i)=>endOf[i]+Math.max(4000,Math.min(9000,3000+22*s.textContent.replace(/\s+/g,' ').length)));
+let stay;
+const timing=()=>{stay=secs.map((s,i)=>endOf[i]+Math.max(4000,Math.min(9000,3000+22*s.textContent.replace(/\s+/g,' ').length)))};
 
 /* headlines take the width they are given; measured with the final text */
 function fit(){for(const e of document.querySelectorAll('.fit,.fill')){const w=e.closest('.f').clientWidth-2*parseFloat(getComputedStyle(e.closest('.f')).paddingLeft);
   e.style.fontSize='';e.style.whiteSpace='nowrap';e.style.width='max-content';const rem=parseFloat(getComputedStyle(document.documentElement).fontSize),fs=parseFloat(getComputedStyle(e).fontSize)/rem,r=w/e.getBoundingClientRect().width;
   if(r<1||e.classList.contains('fill'))e.style.fontSize=(fs*r*.995)+'rem'}
  for(const e of document.querySelectorAll('.row .nm,.champ span,.names span')){e.style.fontSize='';const g=document.createRange();g.selectNodeContents(e);const w=g.getBoundingClientRect().width,m=e.clientWidth;if(w>m)e.style.fontSize=(parseFloat(getComputedStyle(e).fontSize)*m/w*.95/parseFloat(getComputedStyle(document.documentElement).fontSize))+'rem'}}
+
+/* language: swaps the texts in place, so the scene and its animation carry on */
+const words=[];
+for(const root of [feed,nav]){const w=document.createTreeWalker(root,4);while(w.nextNode()){const e=w.currentNode,k=e.nodeValue.trim();if(DE[k]&&!e.parentElement.closest('[data-n]'))words.push([e,e.nodeValue,e.nodeValue.replace(k,()=>DE[k])])}}
+const langBtn=document.getElementById('lang');let lang='en';
+function setLang(l){lang=l;const de=l==='de';for(const [e,en,ger] of words)e.nodeValue=de?ger:en;
+ document.documentElement.lang=l;langBtn.firstElementChild.textContent=de?'EN':'DE';langBtn.lang=de?'en':'de';langBtn.setAttribute('aria-label',de?'Switch to English':'Auf Deutsch wechseln');
+ secs.forEach((x,i)=>x.setAttribute('aria-label',de?DE[S[i].label]||x.querySelector('h1,h2')?.textContent||S[i].label:S[i].label));
+ timing();fit()}
+langBtn.onclick=()=>{setLang(lang==='de'?'en':'de');try{localStorage.setItem('wrapped-lang',lang)}catch{}};
+/* ?lang=de opens it in german; otherwise the last choice, otherwise english */
+const firstLang=()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='de'||q==='en')return q;try{return localStorage.getItem('wrapped-lang')==='de'?'de':'en'}catch{return 'en'}};
 
 let cur=0,t=0,playing=!reduce,held=false,last=0,moving=0;
 const play=document.getElementById('play'),icon=play.querySelector('path');
@@ -286,8 +439,8 @@ addEventListener('keydown',e=>{const k=e.key;if(['ArrowDown','ArrowRight','PageD
 const jump=()=>{const c=CH.find(c=>'#'+c.id===location.hash);if(c)go(c.from,false)};
 addEventListener('hashchange',jump);
 addEventListener('resize',()=>feed.scrollTo({top:cur*feed.clientHeight,behavior:'instant'}));
-window.film={enter,stay,S:S.map(({ch,ms,label})=>({ch,ms,label})),draw,show(pos){feed.scrollTo({top:pos*feed.clientHeight,behavior:'instant'})}};
-function boot(){fit();secs.forEach((_,i)=>draw(i,reduce?1e6:0));setPlay(playing);jump();ui();last=performance.now();requestAnimationFrame(frame)}
+window.film={enter,get stay(){return stay},setLang,S:S.map(({ch,ms,label})=>({ch,ms,label})),draw,show(pos){feed.scrollTo({top:pos*feed.clientHeight,behavior:'instant'})}};
+function boot(){setLang(firstLang());secs.forEach((_,i)=>draw(i,reduce?1e6:0));setPlay(playing);jump();ui();last=performance.now();requestAnimationFrame(frame)}
 document.fonts.load('20px "Bebas Neue"').then(boot,boot);
 }
 </script>
