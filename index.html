@@ -97,7 +97,9 @@ h1,h2,p{margin:0;font-weight:400}
 .map text{font-family:inherit;text-anchor:middle;dominant-baseline:central}
 .map path{stroke:#141414;stroke-width:2.6;stroke-linejoin:round;transform-box:fill-box;transform-origin:center}
 .logo{font-size:3.4rem;letter-spacing:.01em}
-[data-a]{will-change:transform,opacity}
+/* phones have little graphics memory: only the scene on screen and its neighbours are rendered, and only the backdrop gets a layer */
+.s.far>*{display:none!important}
+.s.on .deco{will-change:transform}
 /* controls */
 nav,#ctl,#mark{position:fixed;left:50%;width:36rem;margin-left:-18rem;z-index:3;color:var(--ui);transition:color .3s}
 nav{top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:.6rem;padding:0 1.6rem}
@@ -366,7 +368,7 @@ const out=x=>1-(1-x)**4,back=x=>1+2.6*(x-1)**3+1.6*(x-1)**2;
 const parts=secs.map(s=>({deco:s.querySelector('.deco'),
  el:[...s.querySelectorAll('[data-a],[data-n]')].map(e=>({e,k:e.dataset.a,d:+e.dataset.d,l:+e.dataset.l,num:e.dataset.n&&+e.dataset.n,f:e.dataset.f,from:+e.dataset.from||0,end:e.innerHTML,c:e.dataset.c,op:'on' in e.dataset}))}));
 /* the whole film is a function of (scene, ms): the page plays it, a recorder can step through it */
-function draw(i,t){const p=parts[i];if(!p)return;
+function draw(i,t){const p=parts[i];if(!p)return;p.t=t;
  if(p.deco)p.deco.style.transform=`rotate(${-14+(i%3)*9+Math.min(t,2e4)/1000*.9}deg)`;
  for(const o of p.el){const x=Math.max(0,Math.min(1,(t-o.d)/o.l)),s=o.e.style;
   if(o.num){const real=o.f==='s'&&(o.num===564||o.num===79),q=real?x:out(x);const h=x>=1?o.end:fmt[o.f](o.from+(o.num-o.from)*q);if(o.last!==h){o.e.innerHTML=h;o.last=h}continue}
@@ -400,7 +402,8 @@ const langBtn=document.getElementById('lang');let lang='en';
 function setLang(l){lang=l;const de=l==='de';for(const [e,en,ger] of words)e.nodeValue=de?ger:en;
  document.documentElement.lang=l;langBtn.firstElementChild.textContent=de?'EN':'DE';langBtn.lang=de?'en':'de';langBtn.setAttribute('aria-label',de?'Switch to English':'Auf Deutsch wechseln');
  secs.forEach((x,i)=>x.setAttribute('aria-label',de?DE[S[i].label]||x.querySelector('h1,h2')?.textContent||S[i].label:S[i].label));
- timing();fit()}
+ /* measure every scene in its finished state, then put each back to where its animation was */
+ secs.forEach(x=>x.classList.remove('far'));const was=parts.map(p=>p.t??0);parts.forEach((_,i)=>draw(i,1e6));timing();fit();was.forEach((v,i)=>draw(i,v));near()}
 langBtn.onclick=()=>{setLang(lang==='de'?'en':'de');try{localStorage.setItem('wrapped-lang',lang)}catch{}};
 /* ?lang=de opens it in german; otherwise the last choice, otherwise english */
 const firstLang=()=>{const q=new URLSearchParams(location.search).get('lang');if(q==='de'||q==='en')return q;try{return localStorage.getItem('wrapped-lang')==='de'?'de':'en'}catch{return 'en'}};
@@ -413,8 +416,10 @@ function ui(){const s=S[cur];document.body.style.setProperty('--ui',s.raw&&s.lab
  [...nav.children].forEach((b,j)=>{const c=CH[j],on=s.ch===c.id;b.setAttribute('aria-current',on);
   const f=cur<c.from?0:on?(cur-c.from+Math.min(1,t/stay[cur]))/c.len:1;b.querySelector('i').style.transform=`scaleX(${f})`})}
 function setPlay(v){playing=v;play.setAttribute('aria-label',v?'Pause':'Play');icon.setAttribute('d',v?'M5 3h5v18H5zM14 3h5v18h-5z':'M6 3l15 9-15 9z')}
-function go(i,smooth=true){i=Math.max(0,Math.min(S.length-1,i));moving=performance.now();feed.scrollTo({top:i*feed.clientHeight,behavior:smooth&&!reduce?'smooth':'instant'})}
-function enter(i){cur=i;t=reduce?1e6:0;draw(i,t);ui()}
+function go(i,smooth=true){i=Math.max(0,Math.min(S.length-1,i));moving=performance.now();near(i);feed.scrollTo({top:i*feed.clientHeight,behavior:smooth&&!reduce?'smooth':'instant'})}
+/* k: a second scene to keep ready, the target of a jump */
+function near(k=cur){secs.forEach((x,i)=>{x.classList.toggle('far',Math.abs(i-cur)>1&&Math.abs(i-k)>1);x.classList.toggle('on',i===cur)})}
+function enter(i){cur=i;near();t=reduce?1e6:0;draw(i,t);ui()}
 function frame(now){const dt=Math.min(50,now-last);last=now;
  if(!document.body.classList.contains('rec')){
   const i=Math.round(feed.scrollTop/feed.clientHeight);if(i!==cur&&S[i])enter(i);
@@ -439,7 +444,7 @@ addEventListener('keydown',e=>{const k=e.key;if(['ArrowDown','ArrowRight','PageD
 const jump=()=>{const c=CH.find(c=>'#'+c.id===location.hash);if(c)go(c.from,false)};
 addEventListener('hashchange',jump);
 addEventListener('resize',()=>feed.scrollTo({top:cur*feed.clientHeight,behavior:'instant'}));
-window.film={enter,get stay(){return stay},setLang,S:S.map(({ch,ms,label})=>({ch,ms,label})),draw,show(pos){feed.scrollTo({top:pos*feed.clientHeight,behavior:'instant'})}};
+window.film={enter,get stay(){return stay},setLang,S:S.map(({ch,ms,label})=>({ch,ms,label})),draw,show(pos){near(Math.round(pos));feed.scrollTo({top:pos*feed.clientHeight,behavior:'instant'})}};
 function boot(){setLang(firstLang());secs.forEach((_,i)=>draw(i,reduce?1e6:0));setPlay(playing);jump();ui();last=performance.now();requestAnimationFrame(frame)}
 document.fonts.load('20px "Bebas Neue"').then(boot,boot);
 }
